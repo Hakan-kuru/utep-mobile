@@ -1,6 +1,6 @@
-import { Stack } from 'expo-router/stack';
+import { Stack } from 'expo-router';
 
-import { AuthProvider } from '@/lib/auth';
+import { AuthProvider } from '@/features/auth';
 
 export default function RootLayout() {
   return (
