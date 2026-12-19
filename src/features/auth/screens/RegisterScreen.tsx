@@ -5,7 +5,7 @@ import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput }
 import { messageOf } from '@/shared/lib/errors';
 import { OptionList, type Option } from '@/shared/ui/OptionList';
 import { useAuth } from '@/features/auth';
-import { authApi } from '../api';
+import { universitiesApi } from '@/features/universities/api';
 
 export default function RegisterScreen() {
   const { register } = useAuth();
@@ -22,8 +22,8 @@ export default function RegisterScreen() {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    authApi
-      .listUniversities()
+    universitiesApi
+      .list()
       .then((list) => setUniversities(list.map((u) => ({ id: u.id, label: u.name }))))
       .catch(() => setError('Üniversiteler yüklenemedi. Bağlantını kontrol et.'));
   }, []);
@@ -31,8 +31,8 @@ export default function RegisterScreen() {
   // Departments are nested under faculties; flatten them into one picker list.
   useEffect(() => {
     if (!universityId) return;
-    authApi
-      .getUniversityTree(universityId)
+    universitiesApi
+      .getTree(universityId)
       .then((tree) =>
         setDepartments(
           tree.faculties.flatMap((faculty) =>

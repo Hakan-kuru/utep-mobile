@@ -3,8 +3,10 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 import type { ReactNode } from 'react';
 
 import { setAccessToken, setRefreshHandler } from '@/shared/api/client';
+import { usersApi } from '@/features/users/api';
+import type { User } from '@/features/users/types';
 import { authApi } from './api';
-import type { RegisterInput, TokenPair, User } from './types';
+import type { RegisterInput, TokenPair } from './types';
 
 const REFRESH_TOKEN_KEY = 'utep.refreshToken';
 
@@ -47,7 +49,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       const tokens = await authApi.refresh(stored);
       await storeTokens(tokens);
-      setUser(await authApi.me());
+      setUser(await usersApi.me());
       setStatus('signedIn');
       return tokens.accessToken;
     } catch {

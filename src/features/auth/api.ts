@@ -1,5 +1,5 @@
 import { request } from '@/shared/api/client';
-import type { AuthResponse, RegisterInput, TokenPair, UniversitySummary, UniversityTree, User } from './types';
+import type { AuthResponse, RegisterInput, TokenPair } from './types';
 
 // Public endpoints pass auth: false so no stale token is sent with them.
 export const authApi = {
@@ -15,8 +15,4 @@ export const authApi = {
     request<TokenPair>('/auth/refresh', { method: 'POST', body: { refreshToken }, auth: false }),
   logout: (refreshToken: string) =>
     request('/auth/logout', { method: 'POST', body: { refreshToken }, auth: false }),
-  me: () => request<User>('/users/me'),
-  listUniversities: () => request<UniversitySummary[]>('/universities', { auth: false }),
-  getUniversityTree: (universityId: string) =>
-    request<UniversityTree>(`/universities/${universityId}`, { auth: false }),
 };

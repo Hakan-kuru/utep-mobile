@@ -6,7 +6,7 @@ import { ApiError } from '@/shared/api/client';
 import { messageOf } from '@/shared/lib/errors';
 import { OptionList, type Option } from '@/shared/ui/OptionList';
 import { useAuth } from '@/features/auth';
-import { authApi } from '../api';
+import { universitiesApi } from '@/features/universities/api';
 
 export default function LoginScreen() {
   const { login } = useAuth();
@@ -18,8 +18,8 @@ export default function LoginScreen() {
   const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
-    authApi
-      .listUniversities()
+    universitiesApi
+      .list()
       .then((list) => setUniversities(list.map((u) => ({ id: u.id, label: u.name }))))
       .catch(() => setError('Üniversiteler yüklenemedi. Bağlantını kontrol et.'));
   }, []);

@@ -1,14 +1,4 @@
-export interface User {
-  id: string;
-  email: string;
-  firstName: string;
-  lastName: string;
-  studentNumber: string;
-  systemRole: 'STUDENT' | 'ADMIN';
-  universityId: string;
-  departmentId: string;
-  createdAt: string;
-}
+import type { User } from '@/features/users/types';
 
 export interface RegisterInput {
   email: string;
@@ -27,16 +17,4 @@ export interface TokenPair {
 
 export interface AuthResponse extends TokenPair {
   user: User;
-}
-
-export interface UniversitySummary {
-  id: string;
-  name: string;
-}
-
-// Faculties and departments of one university, used by the registration form.
-export interface UniversityTree {
-  id: string;
-  name: string;
-  faculties: { id: string; name: string; departments: { id: string; name: string }[] }[];
 }

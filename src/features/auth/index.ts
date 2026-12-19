@@ -1,2 +1,3 @@
 export { AuthProvider, useAuth } from './AuthProvider';
-export type { User, RegisterInput } from './types';
+export type { RegisterInput } from './types';
+export type { User } from '@/features/users/types';
