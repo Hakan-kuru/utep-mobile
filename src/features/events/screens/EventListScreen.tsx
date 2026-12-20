@@ -9,7 +9,7 @@ import type { EventSummary } from '../types';
 
 // Upcoming events for the signed-in student.
 export default function EventListScreen() {
-  const { status, logout } = useAuth();
+  const { status, logout, user } = useAuth();
   const [events, setEvents] = useState<EventSummary[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -49,6 +49,11 @@ export default function EventListScreen() {
               <Pressable onPress={() => router.push('/clubs' as Href)} hitSlop={8}>
                 <Text style={styles.link}>Kulüpler</Text>
               </Pressable>
+              {user?.systemRole === 'ADMIN' && (
+                <Pressable onPress={() => router.push('/admin' as Href)} hitSlop={8}>
+                  <Text style={styles.link}>Admin</Text>
+                </Pressable>
+              )}
               <Pressable onPress={() => router.push('/manage' as Href)} hitSlop={8}>
                 <Text style={styles.link}>Yönetim</Text>
               </Pressable>
