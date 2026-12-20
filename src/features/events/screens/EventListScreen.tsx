@@ -46,6 +46,9 @@ export default function EventListScreen() {
           title: 'Etkinlikler',
           headerRight: () => (
             <View style={styles.headerActions}>
+              <Pressable onPress={() => router.push('/clubs' as Href)} hitSlop={8}>
+                <Text style={styles.link}>Kulüpler</Text>
+              </Pressable>
               <Pressable onPress={() => router.push('/manage' as Href)} hitSlop={8}>
                 <Text style={styles.link}>Yönetim</Text>
               </Pressable>
