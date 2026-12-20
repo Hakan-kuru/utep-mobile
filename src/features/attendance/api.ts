@@ -1,7 +1,9 @@
 import { request } from '@/shared/api/client';
-import type { AttendanceRow, ScanResult } from './types';
+import type { AttendanceRow, MyAttendance, ScanResult } from './types';
 
 export const attendanceApi = {
+  // Student history: own attendance records.
+  listMine: () => request<MyAttendance[]>('/me/attendance'),
   // Student scans the QR code shown by the club.
   scan: (token: string) => request<ScanResult>('/attendance/scan', { method: 'POST', body: { token } }),
 

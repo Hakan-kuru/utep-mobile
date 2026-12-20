@@ -16,3 +16,10 @@ export interface ManagerApplication {
   rejectionReason: string | null;
   user: Applicant;
 }
+
+// Öğrencinin kendi başvuruları (GET /me/applications). Taslak.
+export type MyApplication = {
+  id: string;
+  status: string;
+  event: { id: string; title: string; startsAt: string };
+};

@@ -1,8 +1,10 @@
 import { request } from '@/shared/api/client';
-import type { ManagerApplication } from './types';
+import type { ManagerApplication, MyApplication } from './types';
 
 // Student actions and manager decisions on applications.
 export const applicationsApi = {
+  // Student history: all own applications.
+  listMine: () => request<MyApplication[]>('/me/applications'),
   apply: (eventId: string) => request(`/events/${eventId}/applications`, { method: 'POST' }),
   withdraw: (eventId: string) => request(`/events/${eventId}/application/withdraw`, { method: 'POST' }),
 

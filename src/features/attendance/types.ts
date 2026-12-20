@@ -11,3 +11,10 @@ export interface ScanResult {
   status: string;
   alreadyRecorded: boolean;
 }
+
+// Öğrencinin kendi yoklama kayıtları (GET /me/attendance). Taslak.
+export type MyAttendance = {
+  id: string;
+  status: string;
+  event: { id: string; title: string; startsAt: string };
+};
