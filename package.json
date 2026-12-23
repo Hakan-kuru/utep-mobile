@@ -1,5 +1,5 @@
 {
-  "name": "utep-mobile",
+  "name": "utep-mobile-deprecated",
   "main": "expo-router/entry",
   "version": "1.0.0",
   "dependencies": {

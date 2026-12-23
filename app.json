@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "utep-mobile",
-    "slug": "utep-mobile",
+    "name": "utep-mobile-deprecated",
+    "slug": "utep-mobile-deprecated",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
